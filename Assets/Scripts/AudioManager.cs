@@ -5,6 +5,7 @@ public class AudioManager : MonoBehaviour
     [Header("Audio Sources")]
     public AudioSource bgmSource;
     public AudioSource sfx;
+    public AudioSource sys;
 
     [Header("Audio Clips")]
     public AudioClip bgm;
@@ -34,8 +35,13 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void PlaySFX(AudioClip clip)
+    public void PlaySFX(AudioClip clip, float vol)
     {
-        sfx.PlayOneShot(clip);
+        sfx.PlayOneShot(clip, vol);
+    }
+
+    public void PlaySystem(AudioClip clip, float vol)
+    {
+        sfx.PlayOneShot(clip, vol);
     }
 }

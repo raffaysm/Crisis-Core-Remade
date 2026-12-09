@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 public class CombatManager : MonoBehaviour
 {
     public static CombatManager cm;
-    public static AudioManager am;
+    public AudioManager am;
     public string scene;
     public bool limitFillPlayed = false;
     public GameObject mainCamera;
@@ -62,13 +62,13 @@ public class CombatManager : MonoBehaviour
     void Awake()
     {
         cm = this;
-        am.PlayBGM(true, true);
         cm.mainCamera.SetActive(true);
         cm.zackWinCamera.SetActive(false);
         cm.sephiWinCamera.SetActive(false);
     }
     void Start()
     {
+        am.PlayBGM(true, true);
         cloudBattle = FindAnyObjectByType<CloudBattleMovement>();
         Invoke("ActivatingCombatMode", 0.5f);
         Invoke("BattleMenu", 4.375f);
@@ -81,10 +81,7 @@ public class CombatManager : MonoBehaviour
     }
     void ActivatingCombatMode()
     {
-        if(am.sounds != null)
-        {
-            am.sounds.PlayOneShot(am.start, 0.5f);
-        }
+        am.PlaySFX(am.start, 0.5f);
     }
 
     public void Exit()
@@ -177,8 +174,8 @@ public class CombatManager : MonoBehaviour
                 {
                     cloudLimitBar.fillAmount = 100f;
                 }
-                am.sounds.PlayOneShot(am.limitFill, 0.5f);
-                am.sounds.PlayOneShot(am.limitFill2, 1f);
+                am.PlaySFX(am.limitFill, 0.5f);
+                am.PlaySFX(am.limitFill2, 1f);
                 limitFillPlayed = true;
             }
         }
@@ -274,8 +271,8 @@ public class CombatManager : MonoBehaviour
     public void CloudWins()
     {
         sephiAnimator.SetBool("Dead", true);
-        am.sounds.PlayOneShot(am.end);
-        am.sounds.PlayOneShot(am.metalPipe, 0.2f);
+        am.PlaySFX(am.end, 1f);
+        am.PlaySFX(am.metalPipe, 0.2f);
         Invoke("Win", 3.5f);
     }
 
@@ -288,7 +285,7 @@ public class CombatManager : MonoBehaviour
         zackWinCamera.SetActive(true);
 
         cloudAnimator.SetBool("Win", true);
-        am.sounds.PlayOneShot(am.gongaga, 2f);
+        am.PlaySFX(am.gongaga, 2f);
 
         battleMenu.SetActive(false);
         StartCoroutine(WinImage());
@@ -297,7 +294,7 @@ public class CombatManager : MonoBehaviour
     public void SephirothWins()
     {
         cloudAnimator.SetBool("Dead", true);
-        am.sounds.PlayOneShot(am.dead);
+        am.PlaySFX(am.dead, 1f);
         Invoke("GameOver", 3.5f);
     }
 
@@ -310,8 +307,8 @@ public class CombatManager : MonoBehaviour
         sephiWinCamera.SetActive(true);
 
         sephiAnimator.SetBool("Win", true);
-        am.sounds.PlayOneShot(am.wellx3, 2f);
-        am.sounds.PlayOneShot(am.sephiWin, 2f);
+        am.PlaySFX(am.wellx3, 2f);
+        am.PlaySFX(am.sephiWin, 2f);
 
         battleMenu.SetActive(false);
         gameOverMenu.SetActive(true);
