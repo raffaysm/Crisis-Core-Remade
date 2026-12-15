@@ -2,55 +2,31 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 using System.Collections;
 using UnityEngine.SceneManagement;
 
 public class CombatManager : MonoBehaviour
 {
+    [Header("Scripts")]
+    public CloudBattleMovement cloudBattle;
+    public SephirothBattleMovement sephiBattle;
     public static CombatManager cm;
     public AudioManager am;
-    public string scene;
-    public bool limitFillPlayed = false;
+    public UIManager ui;
+    CharacterStatsManager stats;
+
+    [Header("GameObject")]
     public GameObject mainCamera;
     public GameObject zackWinCamera;
     public GameObject sephiWinCamera;
-    public GameObject battleMenu;
-    public GameObject gameOverMenu;
-    public GameObject attackMenu;
-    public GameObject magicMenu;
-    public GameObject limitMenu;
-    public GameObject attackButtonArrow;
-    public GameObject magicButtonArrow;
-    public GameObject limitButtonArrow;
-    public GameObject exit;
-    public GameObject win;
-    public Image gameOverImage;
-    public Image winImage;
-    public Button attackButton;
-    public Button magicButton;
-    public Button limitButton;
-    public TMP_Text HP;
-    public TMP_Text MP;
-    public TMP_Text Limit;
-    public CloudBattleMovement cloudBattle;
-    public SephirothBattleMovement sephiBattle;
+
+
+    public string scene;
+    
     public Animator cloudAnimator;
     public Animator sephiAnimator;
-    private int maxCloudHP = 777;
-    public int cloudHP = 777;
-    public int maxCloudMP = 77;
-    public int cloudMP = 77;
-    public int limitRequirement = 1000;
-    public int cloudLimit = 0;
-    public int cloudDamageTaken = 0;
-    public int sephiHP = 1000;
-    public int sephiMaxHP = 1000;
-    public int sephiMP = 100;
+    
     public bool isCloudTurn = false;
-    public Image cloudHealthBar;
-    public Image cloudManaBar;
-    public Image cloudLimitBar;
     public GameObject sephiDamageTextPrefab;
     public GameObject zackDamageTextPrefab;
     public GameObject cureTextPrefab;
@@ -71,12 +47,13 @@ public class CombatManager : MonoBehaviour
         am.PlayBGM(true, true);
         cloudBattle = FindAnyObjectByType<CloudBattleMovement>();
         Invoke("ActivatingCombatMode", 0.5f);
-        Invoke("BattleMenu", 4.375f);
+        StartCoroutine(BattleMenu(4.375f));
     }
 
-    void BattleMenu()
+    private IEnumerator BattleMenu(float delay)
     {
-        battleMenu.SetActive(true);
+        yield return new WaitForSeconds(delay);
+        ui.BattleMenu(true);
         Combat(true, false);
     }
     void ActivatingCombatMode()
@@ -92,93 +69,12 @@ public class CombatManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if ((Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1)) && isCloudTurn == true)
-        {
-            attackMenu.SetActive(false);
-            magicMenu.SetActive(false);
-            limitMenu.SetActive(false);
-            attackButtonArrow.SetActive(false);
-            magicButtonArrow.SetActive(false);
-            limitButtonArrow.SetActive(false);
-            attackButton.GetComponent<EventTrigger>().enabled = true;
-            magicButton.GetComponent<EventTrigger>().enabled = true;
-            limitButton.GetComponent<EventTrigger>().enabled = true;
-            attackButton.interactable = true;
-            magicButton.interactable = true;
-            limitButton.interactable = true;
-            
-        }
+        
 
-        // minimum HP to 0
-        if (cloudHP >= 0)
-        {
-            HP.text = cloudHP.ToString();
+        
+        
 
-            // fillAmount uses a 0 to 1 scale, so divide current HP by max HP
-            if (cloudHealthBar != null)
-            {
-                cloudHealthBar.fillAmount = (float)cloudHP / maxCloudHP;
-            }
-        }
-        else
-        {
-            HP.text = "0";
-            if (cloudHealthBar != null)
-            {
-                cloudHealthBar.fillAmount = 0f;
-            }
-        }
-
-        // No HP overcapping
-        if (cloudHP > maxCloudHP)
-        {
-            cloudHP = maxCloudHP;
-        }
-
-        // Minimum MP to 0
-        if (cloudMP >= 0)
-        {
-            MP.text = cloudMP.ToString();
-            if (cloudManaBar != null)
-            {
-                cloudManaBar.fillAmount = (float)cloudMP / maxCloudMP;
-            }
-        }
-        else
-        {
-            MP.text = "0";
-            if (cloudManaBar != null)
-            {
-                cloudManaBar.fillAmount = 0f;
-            }
-        }
-
-        //No Limit Overcapping
-        cloudLimit = (int)(((float)cloudDamageTaken / limitRequirement) * 100);
-
-        if (cloudLimit < 100)
-        {
-            Limit.text = cloudLimit.ToString() + "%";
-            if (cloudLimitBar != null)
-            {
-                cloudLimitBar.fillAmount = (float)cloudLimit / 100f;
-            }
-            limitFillPlayed = false;
-        }
-        else
-        {
-            Limit.text = "100%";
-            if(limitFillPlayed == false)
-            {
-                if (cloudLimitBar != null)
-                {
-                    cloudLimitBar.fillAmount = 100f;
-                }
-                am.PlaySFX(am.limitFill, 0.5f);
-                am.PlaySFX(am.limitFill2, 1f);
-                limitFillPlayed = true;
-            }
-        }
+        
     }
 
     public void close()
@@ -186,85 +82,19 @@ public class CombatManager : MonoBehaviour
         Application.Quit();
     }
 
-    public void CloudAttack()
-    {
-        attackMenu.SetActive(true);
-        magicMenu.SetActive(false);
-        limitMenu.SetActive(false);
-        attackButton.interactable = false;
-        magicButton.interactable = false;
-        limitButton.interactable = false;
-        attackButton.GetComponent<EventTrigger>().enabled = false;
-        magicButton.GetComponent<EventTrigger>().enabled = false;
-        limitButton.GetComponent<EventTrigger>().enabled = false;
-
-    }
-
-    public void CloudMagic()
-    {
-        magicMenu.SetActive(true);
-        attackMenu.SetActive(false);
-        limitMenu.SetActive(false);
-        attackButton.interactable = false;
-        magicButton.interactable = false;
-        limitButton.interactable = false;
-        attackButton.GetComponent<EventTrigger>().enabled = false;
-        magicButton.GetComponent<EventTrigger>().enabled = false;
-        limitButton.GetComponent<EventTrigger>().enabled = false;
-    }
-
-    public void CloudLimit()
-    {
-        limitMenu.SetActive(true);
-        attackMenu.SetActive(false);
-        magicMenu.SetActive(false);
-        attackButton.interactable = false;
-        magicButton.interactable = false;
-        limitButton.interactable = false;
-        attackButton.GetComponent<EventTrigger>().enabled = false;
-        magicButton.GetComponent<EventTrigger>().enabled = false;
-        limitButton.GetComponent<EventTrigger>().enabled = false;
-    }
-    public void LockMenuForAction()
-    {
-        // Close all sub-menus
-        attackMenu.SetActive(false);
-        magicMenu.SetActive(false);
-        limitMenu.SetActive(false);
-
-        // Force pointers to turn off
-
-        // Disable main buttons and triggers completely
-        attackButton.interactable = false;
-        magicButton.interactable = false;
-        limitButton.interactable = false;
-
-        attackButton.GetComponent<EventTrigger>().enabled = false;
-        magicButton.GetComponent<EventTrigger>().enabled = false;
-        limitButton.GetComponent<EventTrigger>().enabled = false;
-    }
+    
     public void Combat(bool cloud = true, bool sephi = false)
     {
         if (cloud)
         {
             isCloudTurn = true;
-            attackButton.interactable = true;
-            magicButton.interactable = true;
-            limitButton.interactable = true;
-            attackButton.GetComponent<EventTrigger>().enabled = true;
-            magicButton.GetComponent<EventTrigger>().enabled = true;
-            limitButton.GetComponent<EventTrigger>().enabled = true;
+            ui.CloudTurn();
         }
 
         if (sephi)
         {
             isCloudTurn = false;
-            attackButton.interactable = false;
-            magicButton.interactable = false;
-            limitButton.interactable = false;
-            attackButton.GetComponent<EventTrigger>().enabled = false;
-            magicButton.GetComponent<EventTrigger>().enabled = false;
-            limitButton.GetComponent<EventTrigger>().enabled = false;
+            ui.SephirothTurn();
         }
     }
 
@@ -287,7 +117,7 @@ public class CombatManager : MonoBehaviour
         cloudAnimator.SetBool("Win", true);
         am.PlaySFX(am.gongaga, 2f);
 
-        battleMenu.SetActive(false);
+        ui.BattleMenu(false);
         StartCoroutine(WinImage());
     }
 
@@ -310,8 +140,8 @@ public class CombatManager : MonoBehaviour
         am.PlaySFX(am.wellx3, 2f);
         am.PlaySFX(am.sephiWin, 2f);
 
-        battleMenu.SetActive(false);
-        gameOverMenu.SetActive(true);
+        ui.BattleMenu(false);
+        ui.GameOverMenu(true);
 
         StartCoroutine(GameOverImage());
     }
@@ -325,10 +155,10 @@ public class CombatManager : MonoBehaviour
         while (alpha < 1f)
         {
             alpha += Time.deltaTime * 0.5f; // Change 0.5f to make it fade faster or slower
-            gameOverImage.color = new Color(1f, 1f, 1f, alpha);
+            ui.gameOverImage.color = new Color(1f, 1f, 1f, alpha);
             yield return null;
         }
-        exit.SetActive(true);
+        ui.exit.SetActive(true);
     }
     IEnumerator WinImage()
     {
@@ -340,10 +170,10 @@ public class CombatManager : MonoBehaviour
         while (alpha < 1f)
         {
             alpha += Time.deltaTime * 0.5f; // Change 0.5f to make it fade faster or slower
-            winImage.color = new Color(1f, 1f, 1f, alpha);
+            ui.winImage.color = new Color(1f, 1f, 1f, alpha);
             yield return null;
         }
-        win.SetActive(true);
+        ui.win.SetActive(true);
     }
     public void SpawnZackDamageText(int zackDamageAmount)
     {

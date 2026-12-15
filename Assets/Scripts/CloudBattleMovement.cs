@@ -6,18 +6,24 @@ using UnityEngine.VFX;
 public class CloudBattleMovement : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Scripts")]
     Animator cloudAnimator;
     public Animator sephiAnimator;
     public SephirothBattleMovement sephiBattle;
+    UIManager ui;
+    CharacterStatsManager stats;
     public CloudAnimationMove anim;
+    CombatManager cm;
+    public CloudAudio sounds;
+
     public GameObject vfx;
     public GameObject cureVfx;
     public GameObject limitVfx;
     public Transform fakeCloud;
     public Vector3 vfxPositionOffset;
-    public Vector3 vfxRotationOffset;    public Transform busterSword;
+    public Vector3 vfxRotationOffset;    
+    public Transform busterSword;
     Rigidbody rb;
-    CombatManager cm;
     public Button braver;
     public Button focused;
     public Button punisher;
@@ -25,7 +31,6 @@ public class CloudBattleMovement : MonoBehaviour
     public Button ascension;
     public Transform enemy;
     public Transform cloud;
-    public CloudAudio sounds;
     public float distance = 2f;
     private int damage = 100;
     private int heal = 300;
@@ -56,15 +61,15 @@ public class CloudBattleMovement : MonoBehaviour
     public void Braver()
     {
         cm.Combat(false, true);
-        cm.LockMenuForAction();
+        ui.LockMenuForAction();
         StartCoroutine(BraverHit());
     }
 
     IEnumerator BraverHit()
     {
         anim.attack = "braver";
-        cm.attackMenu.SetActive(false);
-        cm.attackButton.interactable = false;
+        ui.attackMenu.SetActive(false);
+        ui.attackButton.interactable = false;
         cloudAnimator.SetTrigger("Braver");
         sounds.Play(sounds.braver);
         sounds.Braver();
@@ -73,7 +78,7 @@ public class CloudBattleMovement : MonoBehaviour
         
         Vector3 direction = (enemy.position - cloud.position).normalized;
         cloud.position = enemy.position - direction * distance;
-        cm.sephiHP = cm.sephiHP - damage;
+        stats.sephiHP = stats.sephiHP - damage;
         yield return new WaitForSeconds(0.3f);
         EnemyDamageTaken(true);
         yield return new WaitForSeconds(1.3f);
@@ -84,15 +89,15 @@ public class CloudBattleMovement : MonoBehaviour
     public void Focused()
     {
         cm.Combat(false, true);
-        cm.LockMenuForAction();
+        ui.LockMenuForAction();
         StartCoroutine(FocusedHit());
     }
 
     IEnumerator FocusedHit()
     {
         anim.attack = "focused";
-        cm.attackMenu.SetActive(false);
-        cm.attackButton.interactable = false;
+        ui.attackMenu.SetActive(false);
+        ui.attackButton.interactable = false;
         cloudAnimator.SetTrigger("Focused");
         sounds.Play(sounds.focused);
         sounds.Focused();
@@ -101,7 +106,7 @@ public class CloudBattleMovement : MonoBehaviour
         EnemyDamageTaken(true);
         Vector3 direction = (enemy.position - cloud.position).normalized;
         cloud.position = enemy.position - direction * distance;
-        cm.sephiHP = cm.sephiHP - damage;
+        stats.sephiHP = stats.sephiHP - damage;
         yield return new WaitForSeconds(1.3f);
         CombatManager.cm.SpawnZackDamageText(damage);
         MoveBack();
@@ -109,15 +114,15 @@ public class CloudBattleMovement : MonoBehaviour
     public void Punisher()
     {
         cm.Combat(false, true);
-        cm.LockMenuForAction();
+        ui.LockMenuForAction();
         StartCoroutine(PunisherHit());
     }
 
     IEnumerator PunisherHit()
     {
         anim.attack = "punisher";
-        cm.attackMenu.SetActive(false);
-        cm.attackButton.interactable = false;
+        ui.attackMenu.SetActive(false);
+        ui.attackButton.interactable = false;
         cloudAnimator.SetTrigger("Punisher");
         sounds.Play(sounds.punisher);
         sounds.Punisher();
@@ -125,19 +130,19 @@ public class CloudBattleMovement : MonoBehaviour
         EnemyDamageTaken(true);
         Vector3 direction = (enemy.position - cloud.position).normalized;
         cloud.position = enemy.position - direction * distance;
-        cm.sephiHP = cm.sephiHP - damage;
+        stats.sephiHP = stats.sephiHP - damage;
         yield return new WaitForSeconds(1.7f);
         CombatManager.cm.SpawnZackDamageText(damage);
         MoveBack();
     }
     public void Cure()
     {
-        if(cm.cloudMP >= mpCost)
+        if(stats.cloudMP >= mpCost)
         {
-            cm.LockMenuForAction();
+            ui.LockMenuForAction();
             cm.Combat(false, true);
-            cm.magicMenu.SetActive(false);
-            cm.magicButton.interactable = false;
+            ui.magicMenu.SetActive(false);
+            ui.magicButton.interactable = false;
             StartCoroutine(CureHit());
         }
     }
@@ -145,8 +150,8 @@ public class CloudBattleMovement : MonoBehaviour
     {
         cloudAnimator.SetTrigger("Cure");
         sounds.Cure();
-        cm.cloudHP = cm.cloudHP + heal;
-        cm.cloudMP = cm.cloudMP - mpCost;
+        stats.cloudHP = stats.cloudHP + heal;
+        stats.cloudMP = stats.cloudMP - mpCost;
         
         yield return new WaitForSeconds(2f);
         CombatManager.cm.SpawnZackHealText(heal);
@@ -155,12 +160,12 @@ public class CloudBattleMovement : MonoBehaviour
 
     public void Ascension()
     {
-        if(cm.cloudDamageTaken >= 1000)
+        if(stats.cloudDamageTaken >= 1000)
         {
-            cm.LockMenuForAction();
+            ui.LockMenuForAction();
             cm.Combat(false, true);
-            cm.limitMenu.SetActive(false);
-            cm.limitButton.interactable = false;
+            ui.limitMenu.SetActive(false);
+            ui.limitButton.interactable = false;
             StartCoroutine(AscensionHit());
         }
     }
@@ -168,8 +173,8 @@ public class CloudBattleMovement : MonoBehaviour
     IEnumerator AscensionHit()
     {
         anim.attack = "ascension";
-        cm.attackMenu.SetActive(false);
-        cm.attackButton.interactable = false;
+        ui.attackMenu.SetActive(false);
+        ui.attackButton.interactable = false;
         cloudAnimator.SetTrigger("Ascension");
         sounds.Play(sounds.ascension);
         sounds.Limit_Break();
@@ -178,16 +183,16 @@ public class CloudBattleMovement : MonoBehaviour
         EnemyDamageTaken(true);
         Vector3 direction = (enemy.position - cloud.position).normalized;
         cloud.position = enemy.position - direction * distance;
-        cm.sephiHP = cm.sephiHP - limitDamage;
+        stats.sephiHP = stats.sephiHP - limitDamage;
         yield return new WaitForSeconds(3.833f);
-        cm.cloudDamageTaken = 0;
+        stats.cloudDamageTaken = 0;
         CombatManager.cm.SpawnZackDamageText(limitDamage);
         MoveBack();
     }
     void MoveBack()
     {
         cloud.localPosition = Vector3.zero;
-        if(cm.sephiHP <= 0)
+        if(stats.sephiHP <= 0)
         {
             cm.CloudWins();
         }

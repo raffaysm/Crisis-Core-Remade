@@ -5,13 +5,16 @@ using UnityEngine;
 public class SephirothBattleMovement : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Scripts")]
+    CharacterStatsManager stats;
+    CloudBattleMovement cloudBattle;
+    CombatManager cm;
+
     Rigidbody rb;
     Animator animator;
     GameObject limitSpawned = null;
-    CombatManager cm;
     public AudioSource cloudDamage;
     public AudioClip aargh;
-    public CloudBattleMovement cloudBattle;
     public Animator cloudAnimator;
     public SephirothAudio sounds;
     public Transform enemy;
@@ -74,7 +77,7 @@ public class SephirothBattleMovement : MonoBehaviour
         }
 
         // 2. THE 60% TRIGGER: If HP reaches 60% or lower, and he hasn't used Limit yet.
-        if (phase1 && cm.sephiHP <= cm.sephiMaxHP * 0.6f && hasUsedLimit == false)
+        if (phase1 && stats.sephiHP <= stats.sephiMaxHP * 0.6f && hasUsedLimit == false)
         {
             hasUsedLimit = true; // Lock it so he doesn't loop this forever
             Limit1();
@@ -82,7 +85,7 @@ public class SephirothBattleMovement : MonoBehaviour
         }
 
         // 3. PHASE CHANGE: If he isn't charging, Limit is done, and HP is 50% or lower.
-        if (phase1 && hasUsedLimit == true && cm.sephiHP <= cm.sephiMaxHP / 2f)
+        if (phase1 && hasUsedLimit == true && stats.sephiHP <= stats.sephiMaxHP / 2f)
         {
             StartCoroutine(PhaseChange());
             return;
@@ -367,12 +370,12 @@ public class SephirothBattleMovement : MonoBehaviour
     }
     void MoveBack(int damageDealt)
     {
-        
-        cm.cloudHP = cm.cloudHP - damageDealt;
-        cm.cloudDamageTaken = cm.cloudDamageTaken + damageDealt;
+
+        stats.cloudHP = stats.cloudHP - damageDealt;
+        stats.cloudDamageTaken = stats.cloudDamageTaken + damageDealt;
         sephi.localPosition = Vector3.zero;
         EnemyDamageTaken(false);
-        if (cm.cloudHP <= 0)
+        if (stats.cloudHP <= 0)
         {
             cm.SephirothWins();
         }

@@ -20,6 +20,7 @@ public class AudioManager : MonoBehaviour
     public AudioClip limitFill2;
     public AudioClip victory;
     public AudioClip youLose;
+    public bool limitFillPlayed = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public void PlayBGM(bool loop, bool play)
     {
