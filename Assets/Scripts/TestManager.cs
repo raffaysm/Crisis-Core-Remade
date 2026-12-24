@@ -19,7 +19,7 @@ public class TestManager : MonoBehaviour
     public TMP_Text HP;
     public TMP_Text MP;
     public TMP_Text Limit;
-    public CloudBattleMovement cloudBattle;
+    public ZackCombat cloudBattle;
     public SephirothTest sephiBattle;
     public bool cloud = false;
     public bool sephi = true;
@@ -41,7 +41,7 @@ public class TestManager : MonoBehaviour
     }
     void Start()
     {
-        cloudBattle = FindAnyObjectByType<CloudBattleMovement>();
+        cloudBattle = FindAnyObjectByType<ZackCombat>();
         Invoke("ActivatingCombatMode", 0.5f);
     }
 

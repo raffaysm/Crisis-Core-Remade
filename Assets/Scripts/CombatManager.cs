@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 public class CombatManager : MonoBehaviour
 {
     [Header("Scripts")]
-    public CloudBattleMovement cloudBattle;
+    public ZackCombat zackCombat;
     public SephirothBattleMovement sephiBattle;
     public static CombatManager cm;
     public AudioManager am;
@@ -23,7 +23,7 @@ public class CombatManager : MonoBehaviour
     public Animator cloudAnimator;
     public Animator sephiAnimator;
     
-    public bool isCloudTurn = false;
+    public bool isZackTurn = false;
     public GameObject sephiDamageTextPrefab;
     public GameObject zackDamageTextPrefab;
     public GameObject cureTextPrefab;
@@ -38,7 +38,7 @@ public class CombatManager : MonoBehaviour
     }
     void Start()
     {
-        cloudBattle = FindAnyObjectByType<CloudBattleMovement>();
+        zackCombat = FindAnyObjectByType<ZackCombat>();
         StartCoroutine(BattleMenu(4.375f));
     }
 
@@ -64,18 +64,18 @@ public class CombatManager : MonoBehaviour
     {
         if (cloud)
         {
-            isCloudTurn = true;
-            ui.CloudTurn();
+            isZackTurn = true;
+            ui.ZackTurn();
         }
 
         if (sephi)
         {
-            isCloudTurn = false;
+            isZackTurn = false;
             ui.SephirothTurn();
         }
     }
 
-    public void CloudWins()
+    public void ZackWins()
     {
         sephiAnimator.SetBool("Dead", true);
         am.PlaySFX(am.end, 1f);

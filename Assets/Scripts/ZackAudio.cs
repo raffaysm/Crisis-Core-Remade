@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class CloudAudio : MonoBehaviour
+public class ZackAudio : MonoBehaviour
 {
     public AudioSource audioSource;
     public AudioClip[] braver;

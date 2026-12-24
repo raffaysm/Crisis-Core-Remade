@@ -1060,9 +1060,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1565075409}
-        m_TargetAssemblyTypeName: CombatManager, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 1013566056}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: CloudAttack
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1172,7 +1172,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2015391277468321021, guid: c1c1863d9df257e46b3f08b3377daa7e, type: 3}
   m_PrefabInstance: {fileID: 1474152917}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1565075409}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 37fb1d6c9b6483745bbb9a0a144fe19a, type: 3}
@@ -1467,7 +1467,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1294354149}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CloudBattleMovement, Assembly-CSharp
         m_MethodName: Braver
         m_Mode: 1
@@ -2147,8 +2147,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 218712440}
-        m_TargetAssemblyTypeName: CombatManager, Assembly-CSharp
+      - m_Target: {fileID: 1013566056}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: CloudMagic
         m_Mode: 1
         m_Arguments:
@@ -2577,7 +2577,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1294354149}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CloudBattleMovement, Assembly-CSharp
         m_MethodName: Ascension
         m_Mode: 1
@@ -4468,9 +4468,9 @@ MonoBehaviour:
   HP: {fileID: 1123624235}
   MP: {fileID: 1544737603}
   Limit: {fileID: 1923018307}
-  cloudHealthBar: {fileID: 2068155816}
-  cloudManaBar: {fileID: 1925180069}
-  cloudLimitBar: {fileID: 1108034842}
+  zackHealthBar: {fileID: 0}
+  zackManaBar: {fileID: 0}
+  zackLimitBar: {fileID: 0}
 --- !u!1 &1046127733
 GameObject:
   m_ObjectHideFlags: 0
@@ -4660,46 +4660,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 2.328
       objectReference: {fileID: 0}
-    - target: {fileID: 3677701260121887638, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: 'ascension.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8300000, guid: 8792b8d5732177244a2b8f417ac30eb7, type: 3}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: cure
-      value: 
-      objectReference: {fileID: 1140179252}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: enemy
-      value: 
-      objectReference: {fileID: 1120593753}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: braver
-      value: 
-      objectReference: {fileID: 295341028}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: focused
-      value: 
-      objectReference: {fileID: 1975287173}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: punisher
-      value: 
-      objectReference: {fileID: 1747936738}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: ascension
-      value: 
-      objectReference: {fileID: 638959710}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: fakeCloud
-      value: 
-      objectReference: {fileID: 1568129689}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: sephiBattle
-      value: 
-      objectReference: {fileID: 1120593749}
-    - target: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-      propertyPath: sephiAnimator
-      value: 
-      objectReference: {fileID: 2012023773}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4856,11 +4816,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81924008e9ae8ba49b1338b05ad56582, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
---- !u!4 &1120593753 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6832291270634711505, guid: bc177cd9f6650e04c9f2a650a5feed34, type: 3}
-  m_PrefabInstance: {fileID: 8186253835352504895}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1123624233
 GameObject:
   m_ObjectHideFlags: 0
@@ -5083,7 +5038,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1294354149}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CloudBattleMovement, Assembly-CSharp
         m_MethodName: Cure
         m_Mode: 1
@@ -5730,8 +5685,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 218712440}
-        m_TargetAssemblyTypeName: CombatManager, Assembly-CSharp
+      - m_Target: {fileID: 1013566056}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
         m_MethodName: CloudLimit
         m_Mode: 1
         m_Arguments:
@@ -5837,17 +5792,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
---- !u!114 &1294354149 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7962589406027293857, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
-  m_PrefabInstance: {fileID: 1053264022}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fac51c743c374a45a87acc5ea38df3a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!4 &1294354153 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3677340791002822494, guid: fef7f4f4a91abf24c8806df79907ec76, type: 3}
@@ -6261,13 +6205,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26ff1be6a5817424ca7beea9fab03e43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxCloudHP: 777
-  cloudHP: 777
-  maxCloudMP: 77
-  cloudMP: 77
+  maxZackHP: 777
+  zackHP: 777
+  maxZackMP: 77
+  zackMP: 77
   limitRequirement: 1000
-  cloudLimit: 0
-  cloudDamageTaken: 0
+  zackLimit: 0
+  zackDamageTaken: 0
   sephiHP: 1000
   sephiMaxHP: 1000
   sephiMP: 100
@@ -6370,7 +6314,7 @@ PrefabInstance:
     - target: {fileID: 2015391277468321021, guid: c1c1863d9df257e46b3f08b3377daa7e, type: 3}
       propertyPath: cloudBattle
       value: 
-      objectReference: {fileID: 1294354149}
+      objectReference: {fileID: 0}
     - target: {fileID: 2015391277468321021, guid: c1c1863d9df257e46b3f08b3377daa7e, type: 3}
       propertyPath: limitButton
       value: 
@@ -6958,11 +6902,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1565502146}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
---- !u!1 &1565075409 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 216914093759289254, guid: c1c1863d9df257e46b3f08b3377daa7e, type: 3}
-  m_PrefabInstance: {fileID: 1474152917}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1565502145
 GameObject:
   m_ObjectHideFlags: 0
@@ -7843,7 +7782,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1294354149}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CloudBattleMovement, Assembly-CSharp
         m_MethodName: Punisher
         m_Mode: 1
@@ -9513,7 +9452,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1294354149}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: CloudBattleMovement, Assembly-CSharp
         m_MethodName: Focused
         m_Mode: 1
@@ -12803,7 +12742,7 @@ PrefabInstance:
     - target: {fileID: 6066426523181239966, guid: bc177cd9f6650e04c9f2a650a5feed34, type: 3}
       propertyPath: cloudBattle
       value: 
-      objectReference: {fileID: 1294354149}
+      objectReference: {fileID: 0}
     - target: {fileID: 6066426523181239966, guid: bc177cd9f6650e04c9f2a650a5feed34, type: 3}
       propertyPath: cloudAnimator
       value: 

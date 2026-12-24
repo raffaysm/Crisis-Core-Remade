@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 9016088482357536246}
   - component: {fileID: 7014640083351332495}
   - component: {fileID: 1901921352927898379}
-  - component: {fileID: 7962589406027293857}
-  - component: {fileID: 3677701260121887638}
   - component: {fileID: 7466239518243317686}
+  - component: {fileID: 2459273253104238376}
+  - component: {fileID: 1492956990959410809}
   m_Layer: 0
   m_Name: Zack Combat
   m_TagString: Player
@@ -109,71 +109,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.1, y: 0.01, z: 0.1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7962589406027293857
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 627983669075735426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6fac51c743c374a45a87acc5ea38df3a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  sephiAnimator: {fileID: 0}
-  sephiBattle: {fileID: 0}
-  anim: {fileID: 3166226077536505286}
-  vfx: {fileID: 1171201465392465800, guid: 4aa9f30a28a77224ba84b2a2c334c71b, type: 3}
-  cureVfx: {fileID: 9017484664307500583, guid: 1245b8d2997d5b34fb1637be70a7eb05, type: 3}
-  limitVfx: {fileID: 7131401307255788800, guid: 4d9a3b35b3bc07649b697df7fb497b6d, type: 3}
-  fakeCloud: {fileID: 0}
-  vfxPositionOffset: {x: 0, y: 1, z: 0}
-  vfxRotationOffset: {x: 0, y: 0, z: -170}
-  busterSword: {fileID: 1376980431695509813}
-  braver: {fileID: 0}
-  focused: {fileID: 0}
-  punisher: {fileID: 0}
-  cure: {fileID: 0}
-  ascension: {fileID: 0}
-  enemy: {fileID: 0}
-  cloud: {fileID: 6739634493187835943}
-  sounds: {fileID: 3677701260121887638}
-  distance: 2.5
---- !u!114 &3677701260121887638
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 627983669075735426}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1f2bd4a00300e3244b890095486172ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  audioSource: {fileID: 7466239518243317686}
-  braver:
-  - {fileID: 8300000, guid: 640878ecf0415f64490f5968c7804842, type: 3}
-  - {fileID: 8300000, guid: fa68125dbd468ca40953ede4953199c5, type: 3}
-  - {fileID: 8300000, guid: 5286cf96d52311f41af626777d74213a, type: 3}
-  - {fileID: 8300000, guid: 32c04b269ed78d540b14d4af911d9497, type: 3}
-  focused:
-  - {fileID: 8300000, guid: a1c16a403b21bba4886983880ac3acec, type: 3}
-  - {fileID: 8300000, guid: 640878ecf0415f64490f5968c7804842, type: 3}
-  - {fileID: 8300000, guid: 5286cf96d52311f41af626777d74213a, type: 3}
-  - {fileID: 8300000, guid: 32c04b269ed78d540b14d4af911d9497, type: 3}
-  punisher:
-  - {fileID: 8300000, guid: 5286cf96d52311f41af626777d74213a, type: 3}
-  - {fileID: 8300000, guid: 640878ecf0415f64490f5968c7804842, type: 3}
-  cure: []
-  ascension:
-  - {fileID: 8300000, guid: 5286cf96d52311f41af626777d74213a, type: 3}
-  braverAttack: {fileID: 8300000, guid: 6ce40bd567baf894594d82dd761dce8d, type: 3}
-  focusedAttack: {fileID: 8300000, guid: 25f14a0d4b9050c46a87fa00ce979f9c, type: 3}
-  punisherAttack: {fileID: 8300000, guid: da9ab63ffe0b8884d97ae974ee099e0c, type: 3}
-  cureHeal: {fileID: 8300000, guid: f233c2bbb0cb04347b0e6a1954110bc3, type: 3}
-  limitBreak: {fileID: 8300000, guid: 174bdad2c76ba97459470c0b36659673, type: 3}
 --- !u!82 &7466239518243317686
 AudioSource:
   m_ObjectHideFlags: 0
@@ -271,6 +206,60 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2459273253104238376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627983669075735426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34f1238360ab2d640b8bd0935404b468, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZackCombat
+  sephiAnimator: {fileID: 0}
+  sephiBattle: {fileID: 0}
+  anim: {fileID: 0}
+  sounds: {fileID: 0}
+  vfx: {fileID: 0}
+  cureVfx: {fileID: 0}
+  limitVfx: {fileID: 0}
+  fakezack: {fileID: 0}
+  vfxPositionOffset: {x: 0, y: 0, z: 0}
+  vfxRotationOffset: {x: 0, y: 0, z: 0}
+  busterSword: {fileID: 0}
+  braver: {fileID: 0}
+  focused: {fileID: 0}
+  punisher: {fileID: 0}
+  cure: {fileID: 0}
+  ascension: {fileID: 0}
+  enemy: {fileID: 0}
+  zack: {fileID: 0}
+  distance: 2
+--- !u!114 &1492956990959410809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 627983669075735426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10390eb3c5a5f3e4a9e0550da9d8c2ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZackAudio
+  audioSource: {fileID: 0}
+  braver: []
+  focused: []
+  punisher: []
+  cure: []
+  ascension: []
+  braverAttack: {fileID: 0}
+  focusedAttack: {fileID: 0}
+  punisherAttack: {fileID: 0}
+  cureHeal: {fileID: 0}
+  limitBreak: {fileID: 0}
 --- !u!1 &9125826738391390634
 GameObject:
   m_ObjectHideFlags: 0
@@ -483,7 +472,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 08322ad2bac22f0458ab17d15e7679e2, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3166226077536505286}
+      addedObject: {fileID: 983512611237118433}
   m_SourcePrefab: {fileID: 100100000, guid: 08322ad2bac22f0458ab17d15e7679e2, type: 3}
 --- !u!4 &1376980431695509813 stripped
 Transform:
@@ -495,7 +484,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 08322ad2bac22f0458ab17d15e7679e2, type: 3}
   m_PrefabInstance: {fileID: 6488918094056206284}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3166226077536505286
+--- !u!114 &983512611237118433
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -504,9 +493,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6254423948295803549}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94f68d7fb88499f408db6f347e6b9e76, type: 3}
+  m_Script: {fileID: 11500000, guid: ae5077aa2e2e54d45a0a18f2441a013b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CloudAnimationMove
+  m_EditorClassIdentifier: '::'
   attack: 
 --- !u!4 &6739634493187835943 stripped
 Transform:

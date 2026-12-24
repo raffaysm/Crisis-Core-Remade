@@ -31,9 +31,9 @@ public class UIManager : MonoBehaviour
     public TMP_Text HP;
     public TMP_Text MP;
     public TMP_Text Limit;
-    public Image cloudHealthBar;
-    public Image cloudManaBar;
-    public Image cloudLimitBar;
+    public Image zackHealthBar;
+    public Image zackManaBar;
+    public Image zackLimitBar;
     void Start()
     {
         
@@ -42,7 +42,7 @@ public class UIManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if ((Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1)) && cm.isCloudTurn == true)
+        if ((Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1)) && cm.isZackTurn == true)
         {
             attackMenu.SetActive(false);
             magicMenu.SetActive(false);
@@ -60,57 +60,57 @@ public class UIManager : MonoBehaviour
         }
 
         // minimum HP to 0
-        if (stats.cloudHP >= 0)
+        if (stats.zackHP >= 0)
         {
-            HP.text = stats.cloudHP.ToString();
+            HP.text = stats.zackHP.ToString();
 
             // fillAmount uses a 0 to 1 scale, so divide current HP by max HP
-            if (cloudHealthBar != null)
+            if (zackHealthBar != null)
             {
-                cloudHealthBar.fillAmount = (float)stats.cloudHP / stats.maxCloudHP;
+                zackHealthBar.fillAmount = (float)stats.zackHP / stats.maxZackHP;
             }
         }
         else
         {
             HP.text = "0";
-            if (cloudHealthBar != null)
+            if (zackHealthBar != null)
             {
-                cloudHealthBar.fillAmount = 0f;
+                zackHealthBar.fillAmount = 0f;
             }
         }
         // No HP overcapping
-        if (stats.cloudHP > stats.maxCloudHP)
+        if (stats.zackHP > stats.maxZackHP)
         {
-            stats.cloudHP = stats.maxCloudHP;
+            stats.zackHP = stats.maxZackHP;
         }
 
         // Minimum MP to 0
-        if (stats.cloudMP >= 0)
+        if (stats.zackMP >= 0)
         {
-            MP.text = stats.cloudMP.ToString();
-            if (cloudManaBar != null)
+            MP.text = stats.zackMP.ToString();
+            if (zackManaBar != null)
             {
-                cloudManaBar.fillAmount = (float)stats.cloudMP / stats.maxCloudMP;
+                zackManaBar.fillAmount = (float)stats.zackMP / stats.maxZackMP;
             }
         }
         else
         {
             MP.text = "0";
-            if (cloudManaBar != null)
+            if (zackManaBar != null)
             {
-                cloudManaBar.fillAmount = 0f;
+                zackManaBar.fillAmount = 0f;
             }
         }
 
         //No Limit Overcapping
-        stats.cloudLimit = (int)(((float)stats.cloudDamageTaken / stats.limitRequirement) * 100);
+        stats.zackLimit = (int)(((float)stats.zackDamageTaken / stats.limitRequirement) * 100);
 
-        if (stats.cloudLimit < 100)
+        if (stats.zackLimit < 100)
         {
-            Limit.text = stats.cloudLimit.ToString() + "%";
-            if (cloudLimitBar != null)
+            Limit.text = stats.zackLimit.ToString() + "%";
+            if (zackLimitBar != null)
             {
-                cloudLimitBar.fillAmount = (float)stats.cloudLimit / 100f;
+                zackLimitBar.fillAmount = (float)stats.zackLimit / 100f;
             }
             am.limitFillPlayed = false;
         }
@@ -119,9 +119,9 @@ public class UIManager : MonoBehaviour
             Limit.text = "100%";
             if (am.limitFillPlayed == false)
             {
-                if (cloudLimitBar != null)
+                if (zackLimitBar != null)
                 {
-                    cloudLimitBar.fillAmount = 100f;
+                    zackLimitBar.fillAmount = 100f;
                 }
                 am.PlaySFX(am.limitFill, 0.5f);
                 am.PlaySFX(am.limitFill2, 1f);
@@ -138,7 +138,7 @@ public class UIManager : MonoBehaviour
     {
         gameOverMenu.SetActive(gameover);
     }
-    public void CloudAttack()
+    public void zackAttack()
     {
         attackMenu.SetActive(true);
         magicMenu.SetActive(false);
@@ -152,7 +152,7 @@ public class UIManager : MonoBehaviour
 
     }
 
-    public void CloudMagic()
+    public void zackMagic()
     {
         magicMenu.SetActive(true);
         attackMenu.SetActive(false);
@@ -165,7 +165,7 @@ public class UIManager : MonoBehaviour
         limitButton.GetComponent<EventTrigger>().enabled = false;
     }
 
-    public void CloudLimit()
+    public void zackLimit()
     {
         limitMenu.SetActive(true);
         attackMenu.SetActive(false);
@@ -196,7 +196,7 @@ public class UIManager : MonoBehaviour
         limitButton.GetComponent<EventTrigger>().enabled = false;
     }
 
-    public void CloudTurn()
+    public void ZackTurn()
     {
         attackButton.interactable = true;
         magicButton.interactable = true;

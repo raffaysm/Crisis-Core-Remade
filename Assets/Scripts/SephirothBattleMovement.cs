@@ -7,15 +7,15 @@ public class SephirothBattleMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [Header("Scripts")]
     CharacterStatsManager stats;
-    CloudBattleMovement cloudBattle;
+    ZackCombat zackCombat;
     CombatManager cm;
 
     Rigidbody rb;
     Animator animator;
     GameObject limitSpawned = null;
-    public AudioSource cloudDamage;
+    public AudioSource zackDamage;
     public AudioClip aargh;
-    public Animator cloudAnimator;
+    public Animator zackAnimator;
     public SephirothAudio sounds;
     public Transform enemy;
     public Transform sephi;
@@ -37,8 +37,8 @@ public class SephirothBattleMovement : MonoBehaviour
     public Vector3 magicVfxRotationOffset;
     public Transform sword;
     public Transform hand;
-    public Transform fakeCloud;
-    public Transform fakeCloud2;
+    public Transform fakezack;
+    public Transform fakezack2;
     public Transform fakeSephi;
     public Transform fakeSephi3;
     public bool limit = false;
@@ -154,7 +154,7 @@ public class SephirothBattleMovement : MonoBehaviour
             limitSpawned = null;
         }
         EnemyDamageTaken(true);
-        cloudDamage.PlayOneShot(aargh, 0.5f);
+        zackDamage.PlayOneShot(aargh, 0.5f);
         Vector3 direction = (enemy.position - sephi.position).normalized;
         sephi.position = enemy.position - direction * distance;
         yield return new WaitForSeconds(5f);
@@ -188,7 +188,7 @@ public class SephirothBattleMovement : MonoBehaviour
         sounds.Attack1();
         yield return new WaitForSeconds(1.5f);
         EnemyDamageTaken(true);
-        cloudDamage.PlayOneShot(aargh, 0.5f);
+        zackDamage.PlayOneShot(aargh, 0.5f);
         Vector3 direction = (enemy.position - sephi.position).normalized;
         sephi.position = enemy.position - direction * distance;
         yield return new WaitForSeconds(2f);
@@ -208,7 +208,7 @@ public class SephirothBattleMovement : MonoBehaviour
         sounds.Attack2();
         yield return new WaitForSeconds(0.916f);
         EnemyDamageTaken(true);
-        cloudDamage.PlayOneShot(aargh, 0.5f);
+        zackDamage.PlayOneShot(aargh, 0.5f);
         Vector3 direction = (enemy.position - sephi.position).normalized;
         sephi.position = enemy.position - direction * distance;
         yield return new WaitForSeconds(3.083f);
@@ -227,7 +227,7 @@ public class SephirothBattleMovement : MonoBehaviour
         sounds.Play(sounds.attacks);
         sounds.Attack3();
         EnemyDamageTaken(true);
-        cloudDamage.PlayOneShot(aargh, 0.5f);
+        zackDamage.PlayOneShot(aargh, 0.5f);
         Vector3 direction = (enemy.position - sephi.position).normalized;
         sephi.position = enemy.position - direction * distance;
         yield return new WaitForSeconds(3.25f);
@@ -246,7 +246,7 @@ public class SephirothBattleMovement : MonoBehaviour
         sounds.Angel1();
         yield return new WaitForSeconds(3.333f);
         EnemyDamageTaken(true);
-        cloudDamage.PlayOneShot(aargh, 0.5f);
+        zackDamage.PlayOneShot(aargh, 0.5f);
         yield return new WaitForSeconds(3f);
         CombatManager.cm.SpawnSephiDamageText(damage);
         MoveBack(damage);
@@ -263,7 +263,7 @@ public class SephirothBattleMovement : MonoBehaviour
         sounds.Angel2();
         yield return new WaitForSeconds(4.875f);
         EnemyDamageTaken(true);
-        cloudDamage.PlayOneShot(aargh, 0.5f);
+        zackDamage.PlayOneShot(aargh, 0.5f);
         yield return new WaitForSeconds(3f);
         CombatManager.cm.SpawnSephiDamageText(damage);
         MoveBack(damage);
@@ -280,7 +280,7 @@ public class SephirothBattleMovement : MonoBehaviour
         sounds.Angel3();
         yield return new WaitForSeconds(3.875f);
         EnemyDamageTaken(true);
-        cloudDamage.PlayOneShot(aargh, 0.5f);
+        zackDamage.PlayOneShot(aargh, 0.5f);
         yield return new WaitForSeconds(4.5f);
         CombatManager.cm.SpawnSephiDamageText(damage);
         MoveBack(damage);
@@ -310,50 +310,50 @@ public class SephirothBattleMovement : MonoBehaviour
     }
     public void PlayMagicVFX2()
     {
-        // Check for Cloud instead of the Buster Sword
+        // Check for zack instead of the Buster Sword
         if (magicHitVfx != null)
         {
-            // Instantiate and immediately parent it to Cloud
-            GameObject spawned = Instantiate(magicHitVfx, fakeCloud);
+            // Instantiate and immediately parent it to zack
+            GameObject spawned = Instantiate(magicHitVfx, fakezack);
 
             // Apply position offset (e.g., Y = 0 for feet, Y = 1 for chest)
-            spawned.transform.position = fakeCloud.position + vfxPositionOffset;
+            spawned.transform.position = fakezack.position + vfxPositionOffset;
 
-            // Apply rotation, staying aligned with Cloud
-            spawned.transform.rotation = fakeCloud.rotation * Quaternion.Euler(vfxRotationOffset);
+            // Apply rotation, staying aligned with zack
+            spawned.transform.rotation = fakezack.rotation * Quaternion.Euler(vfxRotationOffset);
 
             Destroy(spawned, 2f);
         }
     }
     public void Explosion()
     {
-        // Check for Cloud instead of the Buster Sword
+        // Check for zack instead of the Buster Sword
         if (explosion != null)
         {
-            // Instantiate and immediately parent it to Cloud
-            GameObject spawned = Instantiate(explosion, fakeCloud2);
+            // Instantiate and immediately parent it to zack
+            GameObject spawned = Instantiate(explosion, fakezack2);
 
             // Apply position offset (e.g., Y = 0 for feet, Y = 1 for chest)
-            spawned.transform.position = fakeCloud2.position + vfxPositionOffset;
+            spawned.transform.position = fakezack2.position + vfxPositionOffset;
 
-            // Apply rotation, staying aligned with Cloud
-            spawned.transform.rotation = fakeCloud2.rotation * Quaternion.Euler(vfxRotationOffset);
+            // Apply rotation, staying aligned with zack
+            spawned.transform.rotation = fakezack2.rotation * Quaternion.Euler(vfxRotationOffset);
 
             Destroy(spawned, 5f);
         }
     }
     public void Aura()
     {
-        // Check for Cloud instead of the Buster Sword
+        // Check for zack instead of the Buster Sword
         if (aura != null)
         {
-            // Instantiate and immediately parent it to Cloud
+            // Instantiate and immediately parent it to zack
             GameObject spawned = Instantiate(aura, fakeSephi);
 
             // Apply position offset (e.g., Y = 0 for feet, Y = 1 for chest)
             spawned.transform.position = fakeSephi.position + vfxPositionOffset;
 
-            // Apply rotation, staying aligned with Cloud
+            // Apply rotation, staying aligned with zack
             spawned.transform.rotation = fakeSephi.rotation * Quaternion.Euler(vfxRotationOffset);
 
             Destroy(spawned, 6f);
@@ -371,11 +371,11 @@ public class SephirothBattleMovement : MonoBehaviour
     void MoveBack(int damageDealt)
     {
 
-        stats.cloudHP = stats.cloudHP - damageDealt;
-        stats.cloudDamageTaken = stats.cloudDamageTaken + damageDealt;
+        stats.zackHP = stats.zackHP - damageDealt;
+        stats.zackDamageTaken = stats.zackDamageTaken + damageDealt;
         sephi.localPosition = Vector3.zero;
         EnemyDamageTaken(false);
-        if (stats.cloudHP <= 0)
+        if (stats.zackHP <= 0)
         {
             cm.SephirothWins();
         }
@@ -388,7 +388,7 @@ public class SephirothBattleMovement : MonoBehaviour
     }
     void EnemyDamageTaken(bool stagger)
     {
-        cloudAnimator.SetBool("Stagger", stagger);
+        zackAnimator.SetBool("Stagger", stagger);
     }
 
     /*IEnumerator Turn()
