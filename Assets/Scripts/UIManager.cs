@@ -6,22 +6,25 @@ using UnityEngine.UI;
 public class UIManager : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [Header("Scripts")]
     CombatManager cm;
     CharacterStatsManager stats;
     AudioManager am;
 
+    [Header("Menus")]
     public GameObject battleMenu;
     public GameObject gameOverMenu;
     public GameObject attackMenu;
     public GameObject magicMenu;
     public GameObject limitMenu;
+    public Image gameOverImage;
+    public Image winImage;
+
     public GameObject attackButtonArrow;
     public GameObject magicButtonArrow;
     public GameObject limitButtonArrow;
     public GameObject exit;
     public GameObject win;
-    public Image gameOverImage;
-    public Image winImage;
     public Button attackButton;
     public Button magicButton;
     public Button limitButton;

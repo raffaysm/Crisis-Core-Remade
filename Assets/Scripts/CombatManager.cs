@@ -13,16 +13,13 @@ public class CombatManager : MonoBehaviour
     public static CombatManager cm;
     public AudioManager am;
     public UIManager ui;
-    CharacterStatsManager stats;
+    public CameraController cameraController;
+    public CharacterStatsManager stats;
 
-    [Header("GameObject")]
-    public GameObject mainCamera;
-    public GameObject zackWinCamera;
-    public GameObject sephiWinCamera;
-
-
-    public string scene;
     
+    public string scene;
+
+    [Header("Animators")]
     public Animator cloudAnimator;
     public Animator sephiAnimator;
     
@@ -38,15 +35,10 @@ public class CombatManager : MonoBehaviour
     void Awake()
     {
         cm = this;
-        cm.mainCamera.SetActive(true);
-        cm.zackWinCamera.SetActive(false);
-        cm.sephiWinCamera.SetActive(false);
     }
     void Start()
     {
-        am.PlayBGM(true, true);
         cloudBattle = FindAnyObjectByType<CloudBattleMovement>();
-        Invoke("ActivatingCombatMode", 0.5f);
         StartCoroutine(BattleMenu(4.375f));
     }
 
@@ -56,25 +48,10 @@ public class CombatManager : MonoBehaviour
         ui.BattleMenu(true);
         Combat(true, false);
     }
-    void ActivatingCombatMode()
-    {
-        am.PlaySFX(am.start, 0.5f);
-    }
 
     public void Exit()
     {
         SceneManager.LoadScene(scene);
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-
-        
-        
-
-        
     }
 
     public void close()
@@ -111,8 +88,7 @@ public class CombatManager : MonoBehaviour
         am.bgmSource.Stop();
         am.bgmSource.loop = false;
         am.bgmSource.PlayOneShot(am.victory);
-        mainCamera.SetActive(false);
-        zackWinCamera.SetActive(true);
+        cameraController.ZackCamera();
 
         cloudAnimator.SetBool("Win", true);
         am.PlaySFX(am.gongaga, 2f);
@@ -133,8 +109,7 @@ public class CombatManager : MonoBehaviour
         am.bgmSource.Stop();
         am.bgmSource.loop = false;
         am.bgmSource.PlayOneShot(am.youLose);
-        mainCamera.SetActive(false);
-        sephiWinCamera.SetActive(true);
+        cameraController.SephiCamera();
 
         sephiAnimator.SetBool("Win", true);
         am.PlaySFX(am.wellx3, 2f);

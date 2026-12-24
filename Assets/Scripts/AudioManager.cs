@@ -22,6 +22,11 @@ public class AudioManager : MonoBehaviour
     public AudioClip youLose;
     public bool limitFillPlayed = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void Start()
+    {
+        PlayBGM(true, true);
+        PlaySFX(start, 0.5f);
+    }
     public void PlayBGM(bool loop, bool play)
     {
         bgmSource.clip = bgm;
